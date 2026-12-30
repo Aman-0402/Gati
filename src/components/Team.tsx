@@ -36,7 +36,7 @@ export default function Team() {
               <h3 className="display text-2xl">{d.name}</h3>
               <p className="font-semibold text-accent-deep">{t(d.role)} · {REGISTRATION.therapists[d.name]?.degree}</p>
               <p className="text-muted">{t(d.note)}</p>
-              <ul className="flex flex-wrap gap-2">{d.covers.map((c) => <li key={c} className="rounded-full border border-line bg-sheet px-3 py-1 text-sm font-semibold">{t(c)}</li>)}</ul>
+              <ul className="flex flex-wrap gap-2">{d.covers.map((c) => <li key={c} className="rounded-md border border-line bg-sheet px-3 py-1 text-sm font-semibold">{t(c)}</li>)}</ul>
               <a className="btn mt-1 w-fit" href={`${BOOK}?therapist=${encodeURIComponent(d.name)}#book`}><CalendarCheck size={18} aria-hidden />{t("Book with {name}", { name: d.name })}</a>
             </div>
           </article>

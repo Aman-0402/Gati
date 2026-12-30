@@ -14,24 +14,22 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { Home, Languages, Printer, Ruler } from "lucide-react";
 import { t } from "../i18n";
 import { CLINIC } from "../site";
 
 /** Four things a patient wants to know before anything else. */
 export default function Facts() {
   const items = [
-    { icon: Ruler, head: t("Measured every visit"), text: t("Joint angles are written on your progress card, so you see the change in numbers.") },
-    { icon: Home, head: t("We come to you"), text: t("Home visits within {km} km of the clinic, for people who cannot travel.", { km: CLINIC.home.km }) },
-    { icon: Printer, head: t("Exercise sheets"), text: t("Pick your exercises, print the sheet or send it on WhatsApp.") },
-    { icon: Languages, head: t("English and Hindi"), text: t("Switch the language at the top of any page.") },
+    { head: t("Measured every visit"), text: t("Joint angles are written on your progress card, so you see the change in numbers.") },
+    { head: t("We come to you"), text: t("Home visits within {km} km of the clinic, for people who cannot travel.", { km: CLINIC.home.km }) },
+    { head: t("Exercise sheets"), text: t("Pick your exercises, print the sheet or send it on WhatsApp.") },
+    { head: t("English and Hindi"), text: t("Switch the language at the top of any page.") },
   ];
   return (
     <section className="wrap py-10" aria-label={t("At a glance")}>
       <ul className="facts" data-reveal>
-        {items.map(({ icon: Icon, head, text }) => (
+        {items.map(({ head, text }) => (
           <li key={head}>
-            <Icon size={24} aria-hidden />
             <b>{head}</b>
             <span>{text}</span>
           </li>

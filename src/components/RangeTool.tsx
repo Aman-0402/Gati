@@ -127,7 +127,7 @@ export default function RangeTool() {
   const book = `${BOOK}?treatment=assess&note=${encodeURIComponent(note)}#book`;
 
   return (
-    <div className="tool panel overflow-hidden shadow-[0_1px_0_var(--color-line),0_24px_48px_-28px_rgb(18_32_27/0.35)]">
+    <div className="tool panel overflow-hidden border-2 border-ink shadow-[5px_5px_0_var(--color-ink)]">
       <div role="tablist" aria-label={t("Movement to check")} className="flex flex-wrap gap-2 border-b border-line p-3">
         {MOVES.map((m) => (
           <button key={m.id} type="button" role="tab" aria-selected={m.id === id} className="chip" onClick={() => choose(m)}>{t(m.short)}</button>
@@ -152,7 +152,7 @@ export default function RangeTool() {
             aria-hidden
             style={{ left: `${((tip.x - box.x) / box.w) * 100}%`, top: `${((tip.y - box.y) / box.h) * 100}%` }}
           />
-          {!touched && !reduced && <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-ink px-3 py-1 text-sm font-semibold text-white">{t("Drag the arm")}</p>}
+          {!touched && !reduced && <p className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-ink px-3 py-1 text-sm font-semibold text-white">{t("Drag the arm")}</p>}
         </div>
 
         <div className="tool-controls grid gap-3 p-4 sm:p-5">

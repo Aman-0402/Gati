@@ -61,7 +61,7 @@ export default function Header({ page }: { page: string }) {
   ));
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-page/95 backdrop-blur">
+    <header className="sticky top-0 z-20 bg-page">
       <div className="wrap flex min-h-18 items-center justify-between gap-2 sm:gap-4">
         <Logo />
         <nav aria-label={t("Main")} className="hidden lg:flex">{links}</nav>
@@ -73,6 +73,7 @@ export default function Header({ page }: { page: string }) {
           </button>
         </div>
       </div>
+      <div className="bandstrip" aria-hidden />
       {open && (
         <nav id="menu" aria-label={t("Main")} className="menu wrap grid gap-1 pb-4 lg:hidden">
           {PAGES.map((p) => <a key={p.id} href={p.href} aria-current={p.id === page ? "page" : undefined} className="nav-link py-2.5">{t(p.label)}</a>)}

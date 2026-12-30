@@ -60,7 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="graph border-y border-line" aria-labelledby="ex-title">
+      <section className="graph-tint border-y border-line" aria-labelledby="ex-title">
         <div className="wrap py-14 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHead id="ex-title" title="Exercises you can do at home" text="Sixteen exercises, each drawn start to end. Pick yours, then print the sheet or send it on WhatsApp." />
@@ -84,7 +84,7 @@ export default function Home() {
       <FirstVisit />
 
       <section className="wrap pb-6">
-        <div data-reveal className="grid justify-items-start gap-4 rounded-[14px] bg-ink p-8 text-white sm:p-14">
+        <div data-reveal className="grid justify-items-start gap-4 bandtop rounded-lg bg-ink p-8 pt-12 text-white sm:p-14 sm:pt-16">
           <h2 className="display max-w-[20ch] text-4xl sm:text-5xl">{t("Ready to move easier?")}</h2>
           <p className="max-w-[46ch] text-xl text-white/85">{t("Pick a day. Send one message. We reply to confirm your time.")}</p>
           <a className="btn btn-light btn-lg" href={BOOK}>{t("Book a session")}</a>
