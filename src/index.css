@@ -107,6 +107,16 @@ html:lang(hi) h1 { line-height: 1.2; }
 .gm-handle:hover::before, .gm-handle:focus-visible::before { box-shadow: 0 0 0 8px rgb(17 122 77 / 0.22); }
 .readout { font-family: var(--font-display); font-stretch: 125%; font-weight: 760; font-variant-numeric: tabular-nums; line-height: 1; }
 
+/* The hero tool fits the screen: the stage is never taller than what is left under the header, and a wide panel puts the readout beside the drawing. */
+.tool { container-type: inline-size; }
+.tool-stage { width: min(100%, clamp(16rem, calc(100svh - 26rem), 34rem)); }
+@media (pointer: fine) { .tool .chip { min-height: 2.5rem; padding-inline: 0.8rem; font-size: 0.95rem; } }
+@container (min-width: 36rem) {
+  .tool-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
+  .tool-stage { width: min(100%, clamp(16rem, calc(100svh - 14rem), 34rem)); margin-inline: 0; }
+  .tool-controls { border-left: 1px solid var(--color-line); align-self: stretch; align-content: center; }
+}
+
 /* A range input as a measuring scale. */
 .scale { width: 100%; height: 2.75rem; cursor: pointer; appearance: none; background: transparent; }
 .scale::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--color-accent) var(--fill, 0%), var(--color-line) var(--fill, 0%)); }

@@ -34,9 +34,9 @@ export default function Home() {
   return (
     <>
       <section className="graph border-b border-line">
-        <div className="wrap grid items-start gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-14 lg:py-12">
+        <div className="wrap grid items-start gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,clamp(34rem,50vw,46rem))] lg:gap-10 lg:py-8">
           <div className="grid content-start gap-6 lg:pt-10">
-            <h1 className="display text-[clamp(2.2rem,4.3vw,3.7rem)] [font-stretch:114%]">{t("Get moving again, one measured degree at a time")}</h1>
+            <h1 className="display text-[clamp(2.1rem,3.4vw,3.5rem)] [font-stretch:112%]">{t("Get moving again, one measured degree at a time")}</h1>
             <p className="max-w-[50ch] text-xl text-muted">{t("Gati is a physiotherapy clinic in Lucknow. We measure how far each joint moves, set exercises you can do at home, and write your progress down in numbers.")}</p>
             <div className="flex flex-wrap gap-3">
               <a className="btn btn-primary btn-lg" href={BOOK}><CalendarCheck size={20} aria-hidden />{t("Book a session")}</a>

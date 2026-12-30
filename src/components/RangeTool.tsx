@@ -127,52 +127,54 @@ export default function RangeTool() {
   const book = `${BOOK}?treatment=assess&note=${encodeURIComponent(note)}#book`;
 
   return (
-    <div className="panel overflow-hidden shadow-[0_1px_0_var(--color-line),0_24px_48px_-28px_rgb(18_32_27/0.35)]">
+    <div className="tool panel overflow-hidden shadow-[0_1px_0_var(--color-line),0_24px_48px_-28px_rgb(18_32_27/0.35)]">
       <div role="tablist" aria-label={t("Movement to check")} className="flex flex-wrap gap-2 border-b border-line p-3">
         {MOVES.map((m) => (
           <button key={m.id} type="button" role="tab" aria-selected={m.id === id} className="chip" onClick={() => choose(m)}>{t(m.short)}</button>
         ))}
       </div>
 
-      <div
-        ref={stage}
-        className="graph relative mx-auto aspect-square w-full max-w-[34rem] select-none"
-        onPointerDown={down}
-        onPointerMove={(e) => dragging.current && fromPointer(e)}
-        onPointerUp={() => { dragging.current = false; }}
-        onPointerCancel={() => { dragging.current = false; }}
-        style={{ cursor: "ew-resize" }}
-      >
-        <Figure pose={pose} props={move.props} box={box} work={move.work} label={t("A figure whose {name} follows the goniometer.", { name: t(move.name).toLowerCase() })}>
-          <Gauge move={move} joint={jointNow} angle={angle} box={box} />
-        </Figure>
-        <span
-          className="gm-handle"
-          aria-hidden
-          style={{ left: `${((tip.x - box.x) / box.w) * 100}%`, top: `${((tip.y - box.y) / box.h) * 100}%` }}
-        />
-        {!touched && !reduced && <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-ink px-3 py-1 text-sm font-semibold text-white">{t("Drag the arm")}</p>}
-      </div>
-
-      <div className="grid gap-3 p-4 sm:p-5">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
-          <p className="readout text-6xl sm:text-7xl" aria-hidden>{Math.round(angle)}°</p>
-          <p className="max-w-[24ch] text-right text-sm text-muted">{t("Typical for adults: about {n}°", { n: move.typical })}<br />{t("{n}% of the way there", { n: pct })}</p>
-        </div>
-        <label className="grid gap-1 text-sm font-semibold">
-          <span>{t(move.name)}, {t("angle in degrees")}</span>
-          <input
-            className="scale" type="range" min={0} max={move.max} step={1} value={Math.round(angle)}
-            style={{ "--fill": `${(angle / move.max) * 100}%` } as React.CSSProperties}
-            onChange={(e) => { setAngle(Number(e.target.value)); setTouched(true); }}
-            onKeyDown={key}
-            aria-valuetext={t("{angle} degrees. {says}", { angle: Math.round(angle), says: t(SAYS[band]) })}
+      <div className="tool-body">
+        <div
+          ref={stage}
+          className="tool-stage graph relative mx-auto aspect-square select-none"
+          onPointerDown={down}
+          onPointerMove={(e) => dragging.current && fromPointer(e)}
+          onPointerUp={() => { dragging.current = false; }}
+          onPointerCancel={() => { dragging.current = false; }}
+          style={{ cursor: "ew-resize" }}
+        >
+          <Figure pose={pose} props={move.props} box={box} work={move.work} label={t("A figure whose {name} follows the goniometer.", { name: t(move.name).toLowerCase() })}>
+            <Gauge move={move} joint={jointNow} angle={angle} box={box} />
+          </Figure>
+          <span
+            className="gm-handle"
+            aria-hidden
+            style={{ left: `${((tip.x - box.x) / box.w) * 100}%`, top: `${((tip.y - box.y) / box.h) * 100}%` }}
           />
-        </label>
-        <p role="status" className="min-h-[3.2em] font-semibold">{t(SAYS[band])}</p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a className="btn btn-primary" href={book}><CalendarCheck size={18} aria-hidden />{t("Book a movement check")}</a>
-          <p className="text-sm text-muted">{t("A drawing, not a measurement. Your physiotherapist measures the real angle.")}</p>
+          {!touched && !reduced && <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-ink px-3 py-1 text-sm font-semibold text-white">{t("Drag the arm")}</p>}
+        </div>
+
+        <div className="tool-controls grid gap-3 p-4 sm:p-5">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+            <p className="readout text-5xl sm:text-6xl" aria-hidden>{Math.round(angle)}°</p>
+            <p className="max-w-[24ch] text-right text-sm text-muted">{t("Typical for adults: about {n}°", { n: move.typical })}<br />{t("{n}% of the way there", { n: pct })}</p>
+          </div>
+          <label className="grid gap-1 text-sm font-semibold">
+            <span>{t(move.name)}, {t("angle in degrees")}</span>
+            <input
+              className="scale" type="range" min={0} max={move.max} step={1} value={Math.round(angle)}
+              style={{ "--fill": `${(angle / move.max) * 100}%` } as React.CSSProperties}
+              onChange={(e) => { setAngle(Number(e.target.value)); setTouched(true); }}
+              onKeyDown={key}
+              aria-valuetext={t("{angle} degrees. {says}", { angle: Math.round(angle), says: t(SAYS[band]) })}
+            />
+          </label>
+          <p role="status" className="min-h-[3.2em] font-semibold">{t(SAYS[band])}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a className="btn btn-primary" href={book}><CalendarCheck size={18} aria-hidden />{t("Book a movement check")}</a>
+            <p className="text-sm text-muted">{t("A drawing, not a measurement. Your physiotherapist measures the real angle.")}</p>
+          </div>
         </div>
       </div>
     </div>
