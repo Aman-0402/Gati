@@ -17,13 +17,14 @@
 import { CalendarCheck } from "lucide-react";
 import { BOOK } from "../clinic";
 import { t } from "../i18n";
+import { Photo } from "../photo";
 import { REGISTRATION } from "../registration";
 import { CLINIC } from "../site";
 import { SectionHead } from "./Blocks";
 
-const initials = (name: string) => name.split(" ").map((w) => w[0]).join("");
+const PHOTOS = ["therapist-1", "therapist-2"];
 
-/** The two sample physiotherapists. They are drawn badges, not photos. */
+/** The two sample physiotherapists. The pictures are stock stand-ins. */
 export default function Team() {
   return (
     <section className="wrap py-14 sm:py-20" aria-labelledby="team-title">
@@ -31,7 +32,7 @@ export default function Team() {
       <div className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
         {CLINIC.therapists.map((d, i) => (
           <article key={d.name} data-reveal className="grid gap-4 border-t border-ink pt-6 sm:grid-cols-[auto_1fr]">
-            <span className={`grid size-24 place-items-center rounded-full font-display text-4xl font-extrabold [font-stretch:125%] sm:size-28 ${i ? "bg-lime text-ink" : "bg-accent text-white"}`} aria-hidden>{initials(d.name)}</span>
+            <Photo name={PHOTOS[i]} alt="A physiotherapist at the clinic" w={800} h={800} className={`size-28 rounded-lg border-2 border-ink sm:size-36 ${i ? "shadow-[5px_5px_0_var(--color-band-yellow)]" : "shadow-[5px_5px_0_var(--color-accent)]"}`} />
             <div className="grid content-start gap-2">
               <h3 className="display text-2xl">{d.name}</h3>
               <p className="font-semibold text-accent-deep">{t(d.role)} · {REGISTRATION.therapists[d.name]?.degree}</p>

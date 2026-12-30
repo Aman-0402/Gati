@@ -19,6 +19,7 @@ import Faq from "../components/Faq";
 import Registration from "../components/Registration";
 import Team from "../components/Team";
 import { t } from "../i18n";
+import { Photo } from "../photo";
 
 const PROMISES = [
   ["We measure first", "Before and during care we measure how far each joint moves, and write the number on your progress card."],
@@ -30,6 +31,9 @@ export default function About() {
   return (
     <>
       <PageHead title="About Gati" text="A physiotherapy clinic that measures your movement, explains the plan and tells you the cost up front." />
+      <section className="wrap pt-10 sm:pt-14">
+        <Photo name="about" alt="A physiotherapist helping a patient stretch" w={1400} h={700} className="aspect-[2/1] max-h-[26rem] w-full rounded-lg border-2 border-ink shadow-[6px_6px_0_var(--color-band-blue)]" />
+      </section>
       <section className="wrap py-14 sm:py-20" aria-labelledby="promise-title">
         <SectionHead id="promise-title" title="How we work" />
         <ul className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-3">

@@ -53,3 +53,6 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 ## Copyright header
 
 Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
+
+## Photos (2026-12-31)
+Real stock photos from Pexels (free licence) now fill a Home section ("Hands on, then measured", three tiles with band-colour offset shadows), the two therapist cards and an About banner. They live in `public/photos/` and are credited in `PHOTOS.md`. They are stand-ins and do not show this clinic. Footer says "Stock photos stand in for the real clinic." (Hindi in `src/hi.js`). The earlier "no photos" rule is replaced: use free-licence photos, credit them, and keep the drawn figures for the exercises. Keep Tailwind shadow classes out of inline `style` strings in data-scanned files (the Hindi test reads them).

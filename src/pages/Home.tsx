@@ -24,6 +24,7 @@ import RangeTool from "../components/RangeTool";
 import TreatmentRow from "../components/TreatmentRow";
 import { BOOK, href } from "../clinic";
 import { t } from "../i18n";
+import { Photo } from "../photo";
 import { exercise } from "../pose/exercises.js";
 import { CLINIC, treatment } from "../site";
 
@@ -49,6 +50,15 @@ export default function Home() {
       </section>
 
       <Facts />
+
+      <section className="wrap pt-14 sm:pt-20" aria-labelledby="hands-title">
+        <SectionHead id="hands-title" title="Hands on, then measured" text="Every session starts with a hands-on check and ends with a number written on your card." />
+        <div data-reveal className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-8">
+          {[["mat", "A physiotherapist guiding a patient through a floor exercise", "shadow-[6px_6px_0_var(--color-band-yellow)]"], ["spine", "A physiotherapist checking a patient's back on a treatment couch", "shadow-[6px_6px_0_var(--color-band-red)]"], ["home", "A woman doing a home exercise on a large ball", "shadow-[6px_6px_0_var(--color-band-green)]"]].map(([name, alt, tone]) => (
+            <Photo key={name} name={name} alt={alt} w={900} h={700} className={`aspect-[9/7] w-full rounded-lg border-2 border-ink ${tone}`} />
+          ))}
+        </div>
+      </section>
 
       <section className="wrap py-14 sm:py-20" aria-labelledby="care-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
