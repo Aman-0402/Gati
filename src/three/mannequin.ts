@@ -38,8 +38,10 @@ export type Mannequin = {
 };
 
 export function createMannequin(host: HTMLElement, view: "side" | "front", box: Box, work: string[], props: Prop[]): Mannequin {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // Phones get fewer pixels, and no edge smoothing where the screen is already dense.
+  const lite = matchMedia("(pointer: coarse)").matches || innerWidth < 900;
+  const renderer = new WebGLRenderer({ antialias: !lite || devicePixelRatio < 2, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 2));
   host.appendChild(renderer.domElement);
   Object.assign(renderer.domElement.style, { position: "absolute", inset: "0", width: "100%", height: "100%" });
 

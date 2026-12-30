@@ -19,7 +19,7 @@ import { Box as CubeIcon, Pause, Play, RotateCcw } from "lucide-react";
 import { t } from "../i18n";
 import { poseAt, type Pose } from "../pose/engine.js";
 import type { Exercise } from "../pose/exercises.js";
-import { wants3D } from "../wants3d";
+import { lite3D, wants3D } from "../wants3d";
 import Figure from "./Figure";
 import { cycle, levelOf, stageBox } from "./stagebox";
 import { useReduced } from "./useReduced";
@@ -37,9 +37,9 @@ export default function Stage({ ex }: { ex: Exercise }) {
   const seen = useRef(true);
   const box = useMemo(() => stageBox(ex), [ex]);
 
-  // New exercise, start from the beginning. A wide screen with a mouse and a real graphics chip gets the 3D body by itself.
+  // New exercise, start from the beginning. A wide screen with a mouse gets the 3D body by itself; a phone gets it too, drawn with a lighter renderer, unless it asked to save data.
   useEffect(() => { setSeconds(0); setEnd(false); }, [ex.id]);
-  useEffect(() => { if (wants3D() && !reduced) setThree(true); }, [reduced]);
+  useEffect(() => { if ((wants3D() || lite3D()) && !reduced) setThree(true); }, [reduced]);
 
   useEffect(() => {
     const el = here.current;

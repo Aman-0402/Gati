@@ -31,14 +31,14 @@ export default function Team() {
       <SectionHead id="team-title" title="Meet the team" text="Two physiotherapists, so back, joint, sport and recovery care are all under one roof." />
       <div className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
         {CLINIC.therapists.map((d, i) => (
-          <article key={d.name} data-reveal className="grid gap-4 border-t border-ink pt-6 sm:grid-cols-[auto_1fr]">
+          <article key={d.name} data-reveal className="relative grid gap-4 border-t border-ink pt-6 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent sm:grid-cols-[auto_1fr]">
             <Photo name={PHOTOS[i]} alt="A physiotherapist at the clinic" w={800} h={800} className={`size-28 rounded-lg border-2 border-ink sm:size-36 ${i ? "shadow-[5px_5px_0_var(--color-band-yellow)]" : "shadow-[5px_5px_0_var(--color-accent)]"}`} />
             <div className="grid content-start gap-2">
               <h3 className="display text-2xl">{d.name}</h3>
               <p className="font-semibold text-accent-deep">{t(d.role)} · {REGISTRATION.therapists[d.name]?.degree}</p>
               <p className="text-muted">{t(d.note)}</p>
               <ul className="flex flex-wrap gap-2">{d.covers.map((c) => <li key={c} className="rounded-md border border-line bg-sheet px-3 py-1 text-sm font-semibold">{t(c)}</li>)}</ul>
-              <a className="btn mt-1 w-fit" href={`${BOOK}?therapist=${encodeURIComponent(d.name)}#book`}><CalendarCheck size={18} aria-hidden />{t("Book with {name}", { name: d.name })}</a>
+              <a className="btn stretch mt-1 w-fit" href={`${BOOK}?therapist=${encodeURIComponent(d.name)}#book`}><CalendarCheck size={18} aria-hidden />{t("Book with {name}", { name: d.name })}</a>
             </div>
           </article>
         ))}

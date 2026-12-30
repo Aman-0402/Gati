@@ -37,14 +37,17 @@ export default function Mannequin({ ex, playing, label }: { ex: Exercise; playin
     let seconds = 0;
     let last = performance.now();
     let frame = 0;
+    let seen = true;
     let drag: { x: number; yaw: number } | null = null;
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
+    io.observe(el);
 
     const loop = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       if (live.current) seconds += dt;
       if (spin && live.current) yaw += Math.sin(now / 2400) * 0.0016;
-      m.render(poseAt(poses, seconds), yaw);
+      if (seen) m.render(poseAt(poses, seconds), yaw);
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
@@ -61,6 +64,7 @@ export default function Mannequin({ ex, playing, label }: { ex: Exercise; playin
     return () => {
       cancelAnimationFrame(frame);
       ro.disconnect();
+      io.disconnect();
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);

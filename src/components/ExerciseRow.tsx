@@ -45,7 +45,7 @@ export default function ExerciseRow({ ex, current, picked, onWatch, onToggle }: 
       <Pair ex={ex} className="self-start" />
       <div className="grid content-start gap-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h3 className="display text-2xl">{t(ex.name)}</h3>
+          <h3 className="display text-2xl lg:text-xl xl:text-2xl">{t(ex.name)}</h3>
           <span className={`band band-${level.band}`}>{t(level.label)}</span>
         </div>
         <p className="text-muted">{t(ex.why)}</p>

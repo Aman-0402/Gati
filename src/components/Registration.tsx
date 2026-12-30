@@ -27,27 +27,30 @@ export default function Registration() {
     <section id="registration" className="wrap scroll-mt-24 py-14 sm:py-20" aria-labelledby="reg-title">
       <SectionHead id="reg-title" title="Registration and rates" text="What a patient is entitled to see before choosing a clinic." />
       <div data-reveal className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="panel self-start p-6 sm:p-8">
-          <h3 className="display flex items-center gap-2 text-2xl"><BadgeCheck size={24} className="text-accent" aria-hidden />{t("Our physiotherapists are registered")}</h3>
-          <ul className="mt-5 grid gap-4">
+        <div className="panel min-w-0 self-start p-6 sm:p-8">
+          <h3 className="display flex items-center gap-2 text-xl sm:text-2xl"><BadgeCheck size={24} className="shrink-0 text-accent" aria-hidden />{t("Our physiotherapists are registered")}</h3>
+          <div className="mt-5 rounded-xl border-2 border-ink bg-lime/25 p-4 sm:p-5">
+            <p className="text-sm font-semibold text-muted">{t("Clinic registration no.")}</p>
+            <p className="mt-1 display text-2xl tracking-wide tabular-nums break-words sm:text-3xl">{REGISTRATION.clinicNumber}</p>
+          </div>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {CLINIC.therapists.map((d) => {
               const r = REGISTRATION.therapists[d.name];
               return (
-                <li key={d.name} className="grid gap-1 border-t border-line pt-4 first:border-t-0 first:pt-0">
-                  <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <span className="display text-xl">{d.name}</span>
-                    <span className="text-lg">{r?.degree}, {t("registration no.")} <strong>{r?.number}</strong></span>
-                  </span>
-                  <span className="text-muted">{t("Registered with the {council}.", { council: t(r?.council ?? "") })}</span>
+                <li key={d.name} className="rounded-[14px] border border-line bg-tint/60 p-4">
+                  <p className="display text-xl">{d.name}</p>
+                  <p className="text-muted">{r?.degree}</p>
+                  <p className="text-muted">{t("Registered with the {council}.", { council: t(r?.council ?? "") })}</p>
+                  <p className="mt-2 text-sm font-semibold text-muted">{t("registration no.")}</p>
+                  <p className="display text-xl tracking-wide tabular-nums break-words">{r?.number}</p>
                 </li>
               );
             })}
           </ul>
-          <p className="mt-5 text-lg">{t("Clinic registration no.")} <strong>{REGISTRATION.clinicNumber}</strong></p>
           <p className="mt-2 text-muted">{t("These are sample numbers for a sample site. A real clinic shows its own, on this page and at the clinic desk.")}</p>
         </div>
 
-        <div className="grid content-start gap-4 rounded-[14px] bg-tint p-6 sm:p-8">
+        <div className="grid min-w-0 content-start gap-4 rounded-[14px] bg-tint p-6 sm:p-8">
           <h3 className="display flex items-center gap-2 text-2xl"><FileText size={24} className="text-accent" aria-hidden />{t("Rate list")}</h3>
           <p className="text-lg">{t("Every kind of care is listed with its starting price. The physiotherapist confirms the cost before any treatment starts.")}</p>
           <a className="btn btn-primary self-start" href={href("treatments")}>{t("See the rate list")}</a>
