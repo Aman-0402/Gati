@@ -175,7 +175,7 @@ html:lang(hi) h1 { line-height: 1.2; }
 html.intro, html.intro body { overflow: hidden; }
 @property --deg { syntax: "<integer>"; initial-value: 0; inherits: false; }
 .intro-screen { position: fixed; inset: 0; z-index: 100; display: grid; align-content: center; justify-items: center; gap: 0.5rem; padding: 2rem 1rem; background: var(--color-page); text-align: center; animation: gt-out 0.35s ease 2.3s forwards; }
-@keyframes gt-out { to { opacity: 0; visibility: hidden; } }
+@keyframes gt-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 .gt-dial { width: min(70vw, 22rem, 52svh); height: auto; overflow: visible; }
 .gt-arm { transform-origin: 100px 150px; animation: gt-swing 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s both; }
 @keyframes gt-swing { from { rotate: 0deg; } to { rotate: -135deg; } }
