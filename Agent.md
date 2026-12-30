@@ -48,6 +48,8 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 - 2026-12-30: first version. Made for Uttar Pradesh clinics (Lucknow sample address, registration section on About). Six pages, English and Hindi. A draggable goniometer on Home (six joints, typical range band, tied to booking), a pose engine that draws and animates a body from segment angles, sixteen home exercises as moving figures with a flat and a 3D view, a print and WhatsApp exercise sheet, eleven kinds of care with sample prices and packs, a sample progress card, booking with therapist, place (clinic or home visit), session and pain score on WhatsApp, and an opening where a goniometer arm sweeps to 135 degrees.
 
+- 2026-12-30: owner said the "Open now" pill with a pulsing dot on Home looks AI generated. Removed it, and the same pill look on Contact (now plain text), the dot in the footer and the lime "Today" badge. Open or closed is shown as plain text only. Also: opening shortened to about 2.7 s (LCP), the two main fonts are preloaded in the build (CLS), Sixteenth exercise added (single leg stand) so every body part has two or more. Lighthouse 100, 100, 100 on every page (SEO is lower on purpose: noindex).
+
 ## Copyright header
 
 Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
